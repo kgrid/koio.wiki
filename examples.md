@@ -2,6 +2,7 @@
 
 The owl example below expresses roughly this:
 
+- **A `koio:KnowledgeBase` is a `koio:KnowledgeObject`**
 - **A `koio:KnowledgeBase` is a container** (`rdfs:Container`)
 - **Its members must be `KnowledgeObject`s** (`rdfs:member` is the generic container membership property with domain and range `rdfs:Resource`)
 - **It must have a `koio:designPurpose` property**, which describes some unifying principle, intention, or relationship between the members (currently modeled as a owl:DatatypeProperty)
@@ -9,9 +10,9 @@ The owl example below expresses roughly this:
 
 
 Notes:
-- `koio:KnowledgeBase` could be a more specific container—`rdfs:Bag`, `rdfs:Seq`, `rdfs:Alt`
-- 'koio:designPurpose' might work as an `owl:ObjectProperty` or might be worth reifying so that an `owl:Class`, `koio:DesignPurpose`, can have multiple properties and types. The design purpose property (or class) might also be relevant for KOs
-- The container membership could be enriched by specifying an `rdfs:ContainerMembershipProperty` like, say, koio:hasKnowledgeObject. This encodes the domain in the property name, but there could be other useful semantic enhancements.
+- `koio:KnowledgeBase` could subclass a more specific container—`rdfs:Bag`, `rdfs:Seq`, `rdfs:Alt`
+- 'koio:designPurpose' might work as an `owl:ObjectProperty` or might be worth reifying as a class, `koio:DesignPurpose`, which can have multiple properties and types. The design purpose property (or class) might also be relevant for KOs
+- The container membership could be enriched by specifying an `rdfs:ContainerMembershipProperty` like, say, koio:hasKnowledgeObject. This encodes the domain in the property name, but there could be other useful semantic enhancements. Alternatively, particular knowledge bases are free to create their own `rdfs:ContainerMembershipProperty` which might expressa relevant design relationship.
 - `koio:KnowledgeBase` subclasses `rdfs:Container` but could subclass a more specific container—`rdfs:Bag`, `rdfs:Seq`, `rdfs:Alt`
 - At the knowledgebase level, `koio:hasService` and `koio:hasKnowledge` properties would presumably be relevant to the koio:designPurpose. This is one way to express the CBK-relevant relationship between the parts and the whole: 
 
@@ -27,8 +28,9 @@ Notes:
 
     <owl:Class rdf:about="http://example.com/koio#KnowledgeBase">
         <rdfs:subClassOf rdf:resource="http://www.w3.org/2000/01/rdf-schema#Container"/>
+        <rdfs:subClassOf rdf:resource="http://example.com/koio#KnowledgeObject"/> 
+        <rdfs:comment>A container for Knowledge Objects, which is itself also a KnowledgeObject.</rdfs:comment>
         <rdfs:label>Knowledge Base</rdfs:label>
-        <rdfs:comment>A container for Knowledge Objects.</rdfs:comment>
 
         <owl:equivalentClass>
             <owl:Restriction>
