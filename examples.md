@@ -1,5 +1,13 @@
 # KnowledgeBase example 
 
+The owl example below express roughly this:
+
+A `KnowledgeBase` is an `rdfs:Container`
+It's members must be `KnowledgeObjects`
+>>> `rdfs:member` is the generic
+It must have a DatatypeProperty, `designPurpose`
+
+
 ```xml
 <rdf:RDF
     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -8,13 +16,13 @@
     xmlns:koio="http://example.com/koio#">
 
     <owl:Class rdf:about="http://example.com/koio#KnowledgeBase">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#Container"/>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2000/01/rdf-schema#Container"/>
         <rdfs:label>Knowledge Base</rdfs:label>
         <rdfs:comment>A container for Knowledge Objects.</rdfs:comment>
 
         <owl:equivalentClass>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#_member"/>
+                <owl:onProperty rdf:resource="http://www.w3.org/2000/01/rdf-schema#_member"/>
                 <owl:allValuesFrom rdf:resource="http://example.com/koio#KnowledgeObject"/>
             </owl:Restriction>
         </owl:equivalentClass>
