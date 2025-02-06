@@ -2,10 +2,14 @@
 
 The owl example below express roughly this:
 
-A `KnowledgeBase` is an `rdfs:Container`
-It's members must be `KnowledgeObjects`
->>> `rdfs:member` is the generic
-It must have a DatatypeProperty, `designPurpose`
+- A `KnowledgeBase` is an `rdfs:Container`
+- Its members must be `KnowledgeObjects` (`rdfs:member` is the generic container membership property)
+- It must have a property, `designPurpose` (currently modeled as a owl:DatatypeProperty)
+
+
+Notes:
+- 'koio:designPurpose' might work as an owl:ObjectProperty; might be worth reifying so that an owl:Class, koio:DesignPurpose, can have multiple properties and types)
+- The container membership could be be enriched by specifying an rdfs:ContainerMembershipProperty like, say,  koio:hasKnowledgeObject
 
 
 ```xml
