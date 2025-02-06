@@ -1,15 +1,21 @@
 # KnowledgeBase example 
 
-The owl example below express roughly this:
+The owl example below expresses roughly this:
 
-- A `KnowledgeBase` is an `rdfs:Container`
-- Its members must be `KnowledgeObjects` (`rdfs:member` is the generic container membership property)
-- It must have a property, `designPurpose` (currently modeled as a owl:DatatypeProperty)
+- **A `koio:KnowledgeBase` is a container** (`rdfs:Container`)
+- **Its members must be `KnowledgeObject`s** (`rdfs:member` is the generic container membership property with domain and range `rdfs:Resource`)
+- **It must have a `koio:designPurpose` property**, which describes some unifying principle, intention, or relationship between the members (currently modeled as a owl:DatatypeProperty)
+- **`koio:hasService` and `koio:hasKnowledge` properties _can_ be used at the knowledge base level** as a way to point to relevant `koio:Knowledge` and/or `koio:Service`s that are common to some subsets of the member KOs.
 
 
 Notes:
-- 'koio:designPurpose' might work as an owl:ObjectProperty; might be worth reifying so that an owl:Class, koio:DesignPurpose, can have multiple properties and types)
-- The container membership could be be enriched by specifying an rdfs:ContainerMembershipProperty like, say,  koio:hasKnowledgeObject
+- `koio:KnowledgeBase` could be a more specific container—`rdfs:Bag`, `rdfs:Seq`, `rdfs:Alt`
+- 'koio:designPurpose' might work as an `owl:ObjectProperty` or might be worth reifying so that an `owl:Class`, `koio:DesignPurpose`, can have multiple properties and types. The design purpose property (or class) might also be relevant for KOs
+- The container membership could be enriched by specifying an `rdfs:ContainerMembershipProperty` like, say, koio:hasKnowledgeObject. This encodes the domain in the property name, but there could be other useful semantic enhancements.
+- `koio:KnowledgeBase` subclasses `rdfs:Container` but could subclass a more specific container—`rdfs:Bag`, `rdfs:Seq`, `rdfs:Alt`
+- At the knowledgebase level, `koio:hasService` and `koio:hasKnowledge` properties would presumably be relevant to the koio:designPurpose. This is one way to express the CBK-relevant relationship between the parts and the whole: 
+
+  > This knowledge base brings together 14 cancer risk models (`koio:Knowledge`) accessed by providing a defined patient feature set and returning a 10-year risk probability (`koio:Service`). A _panel_ service (also `koio:Service`) is included with the knowledge base to access and aggregate the results. 
 
 
 ```xml
