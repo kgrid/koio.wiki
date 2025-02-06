@@ -1,10 +1,10 @@
-# KnowledgeBase example 
+# KnowledgeBase modeling example 
 
 The owl example below expresses roughly this:
 
 - **A `koio:KnowledgeBase` is a `koio:KnowledgeObject`**
 - **A `koio:KnowledgeBase` is a container** (`rdfs:Container`)
-- **Its members must be `KnowledgeObject`s** (`rdfs:member` is the generic container membership property with domain and range `rdfs:Resource`)
+- **`koio:KnowledgeBase` members must be `KnowledgeObject`s** (`rdfs:member` is the generic container membership property with domain and range `rdfs:Resource`)
 - **It must have a `koio:designPurpose` property**, which describes some unifying principle, intention, or relationship between the members (currently modeled as a owl:DatatypeProperty)
 - **`koio:hasService` and `koio:hasKnowledge` properties _can_ be used at the knowledge base level** as a way to point to relevant `koio:Knowledge` and/or `koio:Service`s that are common to some subsets of the member KOs.
 
