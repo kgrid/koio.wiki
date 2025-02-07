@@ -1,6 +1,6 @@
 # KnowledgeBase modeling example 
 
-The owl example below expresses roughly this:
+The owl example expresses roughly this:
 
 - **A `koio:KnowledgeBase` is a `koio:KnowledgeObject`**
 - **A `koio:KnowledgeBase` is a container** (`rdfs:Container`; a simple readily available collection model )
