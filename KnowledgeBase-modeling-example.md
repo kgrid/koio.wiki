@@ -21,7 +21,7 @@ b) it has a design purpose (organizing principle, common computational goal, dri
 
 
 Notes:
-- `koio:KnowledgeBase` could subclass a more specific container—`rdfs:Bag`, `rdfs:Seq`, `rdfs:Alt`
+- THe important properties inhere=ited by KnowledgeBase from KnowledgeObject are koio:designPurpose (required), koio:hasService (optional), and koio:hasKnowledge (required)
 - 'koio:designPurpose' might work as an `owl:ObjectProperty` or might be worth reifying as a class, `koio:DesignPurpose`, which can have multiple properties and types. 
 - The design purpose property (or class) might also be relevant for KOs
 - The container membership could be enriched by specifying an `rdfs:ContainerMembershipProperty` like, say, koio:hasKnowledgeObject. This encodes the domain in the property name, but there could be other useful semantic enhancements. Alternatively, particular knowledge bases are free to create their own `rdfs:ContainerMembershipProperty` which might expressa relevant design relationship.
