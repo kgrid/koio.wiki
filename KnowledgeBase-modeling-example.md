@@ -133,20 +133,20 @@ Here's another example that uses an `rdfs:ContainerMembershipProperty` to restri
 <owl:Class rdf:ID="KnowledgeBase">
     <rdfs:label xml:lang="en">Knowledge Base</rdfs:label>
     <rdfs:comment xml:lang="en">A collection of Knowledge Objects with a unifying design purpose.</rdfs:comment>
-    <rdfs:subClassOf rdf:resource="http://www.w3.org/2000/01/rdf-schema#Container"/>
+    <rdfs:subClassOf rdfs:Container"/>
     <rdfs:subClassOf rdf:resource="#KnowledgeObject"/>
     <owl:equivalentClass>
         <owl:Class>
             <owl:intersectionOf rdf:parseType="Collection">
                 <rdf:Description rdf:about="#KnowledgeObject"/>
-                <rdf:Description rdf:about="http://www.w3.org/2000/01/rdf-schema#Container"/>
+                <rdf:Description rdfs:Container"/>
                 <owl:Restriction>
                     <owl:onProperty rdf:resource="#designPurpose"/>
-                    <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minCardinality>
+                    <owl:minCardinality rdf:datatype="xsd:nonNegativeInteger">1</owl:minCardinality>
                 </owl:Restriction>
                 <owl:Restriction>
                     <owl:onProperty rdf:resource="#hasKnowledgeObject"/>
-                    <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minCardinality>
+                    <owl:minCardinality rdf:datatype="xsd:nonNegativeInteger">1</owl:minCardinality>
                 </owl:Restriction>
             </owl:intersectionOf>
         </owl:Class>
@@ -160,7 +160,7 @@ Here's another example that uses an `rdfs:ContainerMembershipProperty` to restri
     <rdfs:subClassOf>
         <owl:Restriction>
             <owl:onProperty rdf:resource="#hasKnowledge"/>
-            <owl:minCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minCardinality>
+            <owl:minCardinality rdf:datatype="xsd:nonNegativeInteger">1</owl:minCardinality>
         </owl:Restriction>
     </rdfs:subClassOf>
 </owl:Class>
@@ -178,7 +178,7 @@ Here's another example that uses an `rdfs:ContainerMembershipProperty` to restri
     <rdfs:comment xml:lang="en">Relates a Knowledge Base to its member Knowledge Objects.</rdfs:comment>
     <rdfs:domain rdf:resource="#KnowledgeBase"/>
     <rdfs:range rdf:resource="#KnowledgeObject"/>
-    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#ContainerMembershipProperty"/>
+    <rdf:type rdfs:ContainerMembershipProperty"/>
 </owl:ObjectProperty>
 
 
@@ -195,7 +195,7 @@ Here's another example that uses an `rdfs:ContainerMembershipProperty` to restri
     <rdfs:label xml:lang="en">design purpose</rdfs:label>
     <rdfs:comment xml:lang="en">Describes the unifying design purpose of a Knowledge Object.</rdfs:comment>
     <rdfs:domain rdf:resource="#KnowledgeObject"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:range xsd:string"/>
 </owl:DatatypeProperty>
 
 
@@ -203,7 +203,7 @@ Here's another example that uses an `rdfs:ContainerMembershipProperty` to restri
     <rdfs:label xml:lang="en">has service</rdfs:label>
     <rdfs:comment xml:lang="en">Relates a Knowledge Object to a service.</rdfs:comment>
     <rdfs:domain rdf:resource="#KnowledgeObject"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:range xsd:string"/>
 </owl:DatatypeProperty>
 
 
@@ -211,5 +211,9 @@ Here's another example that uses an `rdfs:ContainerMembershipProperty` to restri
     <rdfs:label xml:lang="en">has knowledge</rdfs:label>
     <rdfs:comment xml:lang="en">Relates a Knowledge Object to some knowledge.</rdfs:comment>
     <rdfs:domain rdf:resource="#KnowledgeObject"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#
+    <rdfs:range xsd:string"/>
+</owl:DatatypeProperty>
+
+</owl:Ontology>
+
 ```
