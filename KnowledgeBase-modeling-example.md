@@ -221,6 +221,7 @@ Here's another example that uses an `rdfs:ContainerMembershipProperty` to restri
 
 ## Modeling the KnowledgeBase as a KnowledgeObject when collections of KnowledgeObjects are also KnowledgeObjects
 
+```turtle
 :KwObject owl:unionOf (
     :KwObject  # KwObject is either an individual or...
     [
@@ -254,3 +255,4 @@ Here's another example that uses an `rdfs:ContainerMembershipProperty` to restri
   ) .
 
 :hasPurpose a owl:ObjectProperty . # hasPurpose is an object property
+```
