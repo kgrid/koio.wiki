@@ -217,3 +217,40 @@ Here's another example that uses an `rdfs:ContainerMembershipProperty` to restri
 </owl:Ontology>
 
 ```
+
+
+## Modeling the KnowledgeBase as a KnowledgeObject when collections of KnowledgeObjects are also KnowledgeObjects
+
+:KwObject owl:unionOf (
+    :KwObject  # KwObject is either an individual or...
+    [
+      a owl:Class ;
+      owl:intersectionOf (
+        rdf:Bag ; # ...a Bag...
+        [
+          a owl:Restriction ;
+          owl:onProperty :hasKwObject ;
+          owl:allValuesFrom :KwObject # ...where ALL values of hasKwObject are KwObjects
+        ]
+      )
+    ]
+  ) .
+
+:hasKwObject a owl:ObjectProperty .
+
+:KwBase rdfs:subClassOf :KwObject ;  # KwBase is a subtype of KwObject
+  owl:intersectionOf (
+    rdf:Bag ;                     # KwBase MUST be a collection (Bag)
+    [
+      a owl:Restriction ;
+      owl:onProperty :hasKwObject ;
+      owl:allValuesFrom :KwObject  # All members of the collection must be KwObjects
+    ] ;
+    [
+      a owl:Restriction ;          # KwBase MUST have the :hasPurpose property
+      owl:onProperty :hasPurpose ;
+      owl:minCardinality "1"^^xsd:integer # At least one value for hasPurpose
+    ]
+  ) .
+
+:hasPurpose a owl:ObjectProperty . # hasPurpose is an object property
